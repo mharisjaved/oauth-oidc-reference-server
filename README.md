@@ -67,24 +67,24 @@ TARGET=PYTHON pytest compliance_suite/tests/
 
 The following table documents every endpoint currently implemented and the RFC or specification it conforms to.
 
-| Category | Endpoint | HTTP Methods | RFC / Specification | Status |
+| Category | Endpoint | HTTP Methods | RFC / Specification |
 |---|---|---|---|---|
-| **Core Authorization** | `/api/authorization` | `GET`, `POST` | RFC 6749 §3.1 | ✅ Implemented |
-| **Core Authorization** | `/api/authorization/decision` | `POST` | RFC 6749 §4.1 (User Decision Handler) | ✅ Implemented |
-| **Token Exchange** | `/api/token` | `POST` | RFC 6749 §3.2 | ✅ Implemented |
-| **Metadata** | `/.well-known/openid-configuration` | `GET` | OpenID Connect Discovery 1.0 | ✅ Implemented |
-| **Metadata** | `/api/jwks` | `GET` | RFC 7517 (JSON Web Key Set) | ✅ Implemented |
-| **Token Operations** | `/api/introspection` | `POST` | RFC 7662 (Token Introspection) | ✅ Implemented |
-| **Token Operations** | `/api/userinfo` | `GET`, `POST` | OpenID Connect Core §5.3 | ✅ Implemented |
-| **Token Operations** | `/api/revocation` | `POST` | RFC 7009 (Token Revocation) | ✅ Implemented |
-| **Advanced Security** | `/api/par` | `POST` | RFC 9126 (Pushed Authorization Requests) | ✅ Implemented |
-| **AI Agent Provisioning** | `/api/register` | `POST` | RFC 7591 (Dynamic Client Registration) | ✅ Implemented |
-| **Grant Lifecycle** | `/api/gm/{grantId}` | `GET`, `DELETE` | RFC 9356 (Grant Management for OAuth 2.0) | ✅ Implemented |
-| **Federation** | `/.well-known/openid-federation` | `GET` | OpenID Federation 1.0 | ✅ Implemented |
-| **Federation** | `/api/federation/register` | `POST` | OpenID Federation 1.0 (Explicit Registration) | ✅ Implemented |
-| **Verifiable Credentials** | `/.well-known/openid-credential-issuer` | `GET` | OID4VCI (Credential Issuer Metadata) | ✅ Implemented |
-| **Verifiable Credentials** | `/.well-known/jwt-issuer` | `GET` | RFC 8414 / SD-JWT VC (JWT Issuer Metadata) | ✅ Implemented |
-| **Verifiable Credentials** | `/api/credential` | `POST` | OID4VCI (Credential Endpoint) | ✅ Implemented |
+| **Core Authorization** | `/api/authorization` | `GET`, `POST` | RFC 6749 §3.1 | 
+| **Core Authorization** | `/api/authorization/decision` | `POST` | RFC 6749 §4.1 (User Decision Handler) | 
+| **Token Exchange** | `/api/token` | `POST` | RFC 6749 §3.2 | 
+| **Metadata** | `/.well-known/openid-configuration` | `GET` | OpenID Connect Discovery 1.0 | 
+| **Metadata** | `/api/jwks` | `GET` | RFC 7517 (JSON Web Key Set) | 
+| **Token Operations** | `/api/introspection` | `POST` | RFC 7662 (Token Introspection) | 
+| **Token Operations** | `/api/userinfo` | `GET`, `POST` | OpenID Connect Core §5.3 | 
+| **Token Operations** | `/api/revocation` | `POST` | RFC 7009 (Token Revocation) | 
+| **Advanced Security** | `/api/par` | `POST` | RFC 9126 (Pushed Authorization Requests) | 
+| **AI Agent Provisioning** | `/api/register` | `POST` | RFC 7591 (Dynamic Client Registration) | 
+| **Grant Lifecycle** | `/api/gm/{grantId}` | `GET`, `DELETE` | RFC 9356 (Grant Management for OAuth 2.0) | 
+| **Federation** | `/.well-known/openid-federation` | `GET` | OpenID Federation 1.0 | 
+| **Federation** | `/api/federation/register` | `POST` | OpenID Federation 1.0 (Explicit Registration) | 
+| **Verifiable Credentials** | `/.well-known/openid-credential-issuer` | `GET` | OID4VCI (Credential Issuer Metadata) | 
+| **Verifiable Credentials** | `/.well-known/jwt-issuer` | `GET` | RFC 8414 / SD-JWT VC (JWT Issuer Metadata) | 
+| **Verifiable Credentials** | `/api/credential` | `POST` | OID4VCI (Credential Endpoint) | 
 
 ### Endpoint Notes
 

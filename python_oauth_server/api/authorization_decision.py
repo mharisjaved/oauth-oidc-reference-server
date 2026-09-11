@@ -7,10 +7,7 @@ from fastapi.templating import Jinja2Templates
 from authlete.dto.authorization_issue_request import AuthorizationIssueRequest
 from authlete.dto.authorization_fail_request import AuthorizationFailRequest
 from db.user_dao import UserDao
-try:
-    from authlete.types.authorization_fail_reason import AuthorizationFailReason
-except ModuleNotFoundError:
-    from authlete.dto.authorization_fail_reason import AuthorizationFailReason
+from authlete.dto.authorization_fail_reason import AuthorizationFailReason
 
 router = APIRouter()
 conf = AuthleteIniConfiguration("authlete.properties")
