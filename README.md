@@ -68,7 +68,7 @@ TARGET=PYTHON pytest compliance_suite/tests/
 The following table documents every endpoint currently implemented and the RFC or specification it conforms to.
 
 | Category | Endpoint | HTTP Methods | RFC / Specification |
-|---|---|---|---|---|
+|---|---|---|---|
 | **Core Authorization** | `/api/authorization` | `GET`, `POST` | RFC 6749 §3.1 | 
 | **Core Authorization** | `/api/authorization/decision` | `POST` | RFC 6749 §4.1 (User Decision Handler) | 
 | **Token Exchange** | `/api/token` | `POST` | RFC 6749 §3.2 | 
