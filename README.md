@@ -1,6 +1,6 @@
 # Authlete Python Reference Server
 
-A production-grade, **DB-less OAuth 2.0 and OpenID Connect 1.0 Authorization Server** built with [Python](https://www.python.org/) / [FastAPI](https://fastapi.tiangolo.com/) and the [Authlete API](https://www.authlete.com/) as the backend control plane.
+A **DB-less OAuth 2.0 and OpenID Connect 1.0 reference Authorization Server** built with [Python](https://www.python.org/) / [FastAPI](https://fastapi.tiangolo.com/) and the [Authlete API](https://www.authlete.com/) as the backend control plane.
 
 This server provides zero-persistence token and authorization lifecycle management. All cryptographic operations, token issuance, client management, and protocol state are delegated entirely to the Authlete SaaS API — meaning this Python application carries no database and no token-side secrets. It is a **pure protocol façade** over Authlete.
 
