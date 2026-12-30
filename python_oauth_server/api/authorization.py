@@ -3,6 +3,8 @@ from urllib.parse import urlencode
 from authlete.api.authlete_api_impl import AuthleteApiImpl
 from authlete.conf.authlete_ini_configuration import AuthleteIniConfiguration
 from authlete.dto.authorization_request import AuthorizationRequest
+from authlete.dto.authorization_fail_request import AuthorizationFailRequest
+from authlete.dto.authorization_fail_reason import AuthorizationFailReason
 from fastapi.templating import Jinja2Templates
 
 router = APIRouter()
@@ -31,6 +33,15 @@ async def authorization_endpoint(request: Request):
 
     # In authlete-python, the action is an Enum. We get its name.
     action = authlete_res.action.name if hasattr(authlete_res.action, 'name') else str(authlete_res.action)
+
+    if action == "NO_INTERACTION":
+        # Client requested prompt=none, but user is not logged in.
+        # Authlete generates the answer with the error for the client.
+        fail_request = AuthorizationFailRequest()
+        fail_request.ticket = authlete_res.ticket
+        fail_request.reason = AuthorizationFailReason.NOT_LOGGED_IN
+        authlete_res = authlete_api.authorizationFail(fail_request)
+        action = authlete_res.action.name if hasattr(authlete_res.action, 'name') else str(authlete_res.action)
 
     # 3. The Complete Action Switch (Mirroring Java Reference)
     if action == "BAD_REQUEST":
@@ -62,12 +73,13 @@ async def authorization_endpoint(request: Request):
             headers={"Location": authlete_res.responseContent, "Cache-Control": "no-store"}
         )
         
-    elif action == "NO_INTERACTION":
-        # Client requested prompt=none, but user is not logged in.
-        # Authlete generates the redirect back to the client with an error.
+    elif action == "FORM":
+        # The same for a client that asked for response_mode=form_post
         return Response(
-            status_code=302,
-            headers={"Location": authlete_res.responseContent, "Cache-Control": "no-store"}
+            content=authlete_res.responseContent,
+            status_code=200,
+            media_type="text/html;charset=UTF-8",
+            headers={"Cache-Control": "no-store"}
         )
         
     else: # INTERNAL_SERVER_ERROR

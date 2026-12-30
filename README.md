@@ -88,7 +88,7 @@ The following table documents every endpoint currently implemented and the RFC o
 
 ### Endpoint Notes
 
-- **`/api/authorization`** — Implements the complete Authlete `action` dispatcher: `INTERACTION` (renders a Jinja2 login form), `LOCATION` (302 redirect), `NO_INTERACTION` (prompt=none), and `BAD_REQUEST`. Supports both `GET` query string and `POST` form-encoded parameters per RFC 6749.
+- **`/api/authorization`** — Implements the complete Authlete `action` dispatcher: `INTERACTION` (renders a Jinja2 login form), `LOCATION` (302 redirect), `FORM` (response_mode=form_post), `NO_INTERACTION` (prompt=none, answered with `login_required`), and `BAD_REQUEST`. Supports both `GET` query string and `POST` form-encoded parameters per RFC 6749.
 - **`/api/token`** — Handles `Basic` authentication credential extraction from the `Authorization` header. Dispatches `OK`, `BAD_REQUEST`, `INVALID_CLIENT`, and `INTERNAL_SERVER_ERROR` actions. The deprecated Resource Owner Password Credentials grant (`PASSWORD` action) is intentionally rejected with `unsupported_grant_type`.
 - **`/api/introspection`** — Resource Server–authenticated endpoint. Uses a local `ResourceServerDao` for credential validation before forwarding the token to Authlete's standard introspection API, maintaining strict architectural separation.
 - **`/api/par`** — Supports both `Basic` Authorization header and form-body credential extraction. Returns `201 Created` on success with a `request_uri` for subsequent use at `/api/authorization`.
