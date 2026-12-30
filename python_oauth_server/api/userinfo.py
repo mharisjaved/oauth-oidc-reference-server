@@ -66,8 +66,6 @@ def userinfo_endpoint(request: Request, authorization: str = Header(None)):
         elif action == "FORBIDDEN": status_code = 403
         elif action == "INTERNAL_SERVER_ERROR": status_code = 500
         
-        return Response(
-            content=res.responseContent,
-            status_code=status_code,
-            media_type="application/json"
-        )
+        # Authlete provides the exact WWW-Authenticate header string we need
+        headers = {"WWW-Authenticate": res.responseContent} if res.responseContent else {}
+        return Response(status_code=status_code, headers=headers)
