@@ -45,7 +45,9 @@ async def authorization_endpoint(request: Request):
         # TODO: Phase 2 - Render Jinja2 Login Form, save ticket to session
         return templates.TemplateResponse(
             "authorization.html",
-            {"request": request, "ticket": authlete_res.ticket}
+            {"request": request, "ticket": authlete_res.ticket},
+            # RFC 6749 section 10.13: no other site may show this page in a frame
+            headers={"X-Frame-Options": "DENY", "Content-Security-Policy": "frame-ancestors 'none'"}
         )
         
     elif action == "LOCATION":
