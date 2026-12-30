@@ -5,4 +5,12 @@ services:
       - "8000:8000"
     env_file:
       - .env
+    volumes:
+      # The image holds no credentials: the server reads them from this file.
+      - type: bind
+        source: ./python_oauth_server/authlete.properties
+        target: /app/python_oauth_server/authlete.properties
+        read_only: true
+        bind:
+          create_host_path: false
     restart: unless-stopped

@@ -107,6 +107,7 @@ The following table documents every endpoint currently implemented and the RFC o
 ```
 authlete-python-project/
 ├── Dockerfile                     # Container build (Python 3.13-slim + uv)
+├── .dockerignore                  # Keeps credentials out of the image
 ├── docker-compose.yml             # Single-command server launch on port 8000
 ├── python_oauth_server/           # The FastAPI application (uv workspace member)
 │   ├── main.py                    # Application entry point; router registration
@@ -178,6 +179,8 @@ The fastest way to start the server — mirrors the `java-oauth-server` Docker w
 ```bash
 docker compose up
 ```
+
+The image does not contain `authlete.properties`. Docker Compose mounts `python_oauth_server/authlete.properties` from your machine when the server starts. If you start the image without Docker Compose, mount the file at `/app/python_oauth_server/authlete.properties` yourself.
 
 The server will be available at `http://localhost:8000`. To rebuild after code changes:
 

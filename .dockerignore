@@ -1,0 +1,4 @@
+# Secrets stay out of the image. docker-compose.yml mounts the credentials file at start.
+**/authlete.properties
+**/.env
+**/.env.*
