@@ -201,7 +201,7 @@ docker compose up -d
 From the project root, `uv` resolves and installs all workspace member dependencies using the lockfile:
 
 ```bash
-uv sync
+uv sync --all-packages
 ```
 
 **2. Run the FastAPI Server**
