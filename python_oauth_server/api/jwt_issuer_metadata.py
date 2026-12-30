@@ -8,7 +8,7 @@ conf = AuthleteIniConfiguration("authlete.properties")
 authlete_api = AuthleteApiImpl(conf)
 
 @router.get("/.well-known/jwt-issuer")
-async def jwt_issuer_metadata_endpoint():
+def jwt_issuer_metadata_endpoint():
     """
     SD-JWT Issuer Metadata Endpoint (RFC 9499 / OID4VCI).
     Returns the JWT issuer configuration including signing keys.

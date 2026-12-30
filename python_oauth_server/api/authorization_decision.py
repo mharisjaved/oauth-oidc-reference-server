@@ -15,7 +15,7 @@ authlete_api = AuthleteApiImpl(conf)
 templates = Jinja2Templates(directory="templates")
 
 @router.post("/api/authorization/decision")
-async def authorization_decision_endpoint(
+def authorization_decision_endpoint(
     request: Request,
     ticket: str = Form(...),
     subject: str = Form(None),

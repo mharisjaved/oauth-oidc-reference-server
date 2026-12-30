@@ -11,7 +11,7 @@ conf = AuthleteIniConfiguration("authlete.properties")
 authlete_api = AuthleteApiImpl(conf)
 
 @router.api_route("/api/userinfo", methods=["GET", "POST"])
-async def userinfo_endpoint(request: Request, authorization: str = Header(None)):
+def userinfo_endpoint(request: Request, authorization: str = Header(None)):
     """
     Serves the user's profile claims based on their access token.
     """

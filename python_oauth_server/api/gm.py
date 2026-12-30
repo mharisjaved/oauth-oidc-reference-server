@@ -9,7 +9,7 @@ conf = AuthleteIniConfiguration("authlete.properties")
 authlete_api = AuthleteApiImpl(conf)
 
 @router.api_route("/api/gm/{grant_id}", methods=["GET", "DELETE"])
-async def grant_management_endpoint(
+def grant_management_endpoint(
     request: Request,
     grant_id: str,
     authorization: str = Header(None)

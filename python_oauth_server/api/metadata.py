@@ -8,7 +8,7 @@ conf = AuthleteIniConfiguration("authlete.properties")
 authlete_api = AuthleteApiImpl(conf)
 
 @router.get("/.well-known/openid-configuration")
-async def discovery_endpoint():
+def discovery_endpoint():
     """
     Serves the OpenID Provider Configuration Document.
     """
@@ -19,7 +19,7 @@ async def discovery_endpoint():
     return json.loads(res)
 
 @router.get("/api/jwks")
-async def jwks_endpoint():
+def jwks_endpoint():
     """
     Serves the JSON Web Key Set (public keys).
     """

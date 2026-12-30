@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Request, Response
+from fastapi.concurrency import run_in_threadpool
 from urllib.parse import urlencode
 from authlete.api.authlete_api_impl import AuthleteApiImpl
 from authlete.conf.authlete_ini_configuration import AuthleteIniConfiguration
@@ -29,7 +30,7 @@ async def authorization_endpoint(request: Request):
     # 2. Call Authlete
     authlete_req = AuthorizationRequest()
     authlete_req.parameters = parameters
-    authlete_res = authlete_api.authorization(authlete_req)
+    authlete_res = await run_in_threadpool(authlete_api.authorization, authlete_req)
 
     # In authlete-python, the action is an Enum. We get its name.
     action = authlete_res.action.name if hasattr(authlete_res.action, 'name') else str(authlete_res.action)
@@ -40,7 +41,7 @@ async def authorization_endpoint(request: Request):
         fail_request = AuthorizationFailRequest()
         fail_request.ticket = authlete_res.ticket
         fail_request.reason = AuthorizationFailReason.NOT_LOGGED_IN
-        authlete_res = authlete_api.authorizationFail(fail_request)
+        authlete_res = await run_in_threadpool(authlete_api.authorizationFail, fail_request)
         action = authlete_res.action.name if hasattr(authlete_res.action, 'name') else str(authlete_res.action)
 
     # 3. The Complete Action Switch (Mirroring Java Reference)

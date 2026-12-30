@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Request, Response
+from fastapi.concurrency import run_in_threadpool
 from authlete.api.authlete_api_impl import AuthleteApiImpl
 from authlete.conf.authlete_ini_configuration import AuthleteIniConfiguration
 from authlete.dto.federation_registration_request import FederationRegistrationRequest
@@ -21,7 +22,7 @@ async def federation_registration_endpoint(request: Request):
     req = FederationRegistrationRequest()
     req.entityConfiguration = entity_statement
     
-    res = authlete_api.federationRegistration(req)
+    res = await run_in_threadpool(authlete_api.federationRegistration, req)
     action = res.action.name if hasattr(res.action, 'name') else str(res.action)
 
     # 3. Handle the Protocol Response

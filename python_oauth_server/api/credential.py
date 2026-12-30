@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Request, Response
+from fastapi.concurrency import run_in_threadpool
 from authlete.api.authlete_api_impl import AuthleteApiImpl
 from authlete.conf.authlete_ini_configuration import AuthleteIniConfiguration
 from authlete.dto.credential_single_issue_request import CredentialSingleIssueRequest
@@ -34,7 +35,7 @@ async def credential_endpoint(request: Request):
     req.accessToken = access_token
     req.order = order
     
-    res = authlete_api.credentialSingleIssue(req)
+    res = await run_in_threadpool(authlete_api.credentialSingleIssue, req)
     action = res.action.name if hasattr(res.action, 'name') else str(res.action)
 
     # 4. Handle the Protocol Response

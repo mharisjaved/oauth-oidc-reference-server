@@ -1,5 +1,6 @@
 import base64
 from fastapi import APIRouter, Request, Response, Header
+from fastapi.concurrency import run_in_threadpool
 from urllib.parse import urlencode
 from authlete.api.authlete_api_impl import AuthleteApiImpl
 from authlete.conf.authlete_ini_configuration import AuthleteIniConfiguration
@@ -42,7 +43,7 @@ async def introspection_endpoint(
     req = StandardIntrospectionRequest()
     req.parameters = parameters
     
-    res = authlete_api.standardIntrospection(req)
+    res = await run_in_threadpool(authlete_api.standardIntrospection, req)
     action = res.action.name if hasattr(res.action, 'name') else str(res.action)
     
     # 5. Handle the Protocol Response

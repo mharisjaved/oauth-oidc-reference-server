@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Request, Response
+from fastapi.concurrency import run_in_threadpool
 from urllib.parse import urlencode
 from authlete.api.authlete_api_impl import AuthleteApiImpl
 from authlete.conf.authlete_ini_configuration import AuthleteIniConfiguration
@@ -33,7 +34,7 @@ async def token_endpoint(request: Request):
     authlete_req.clientId = client_id
     authlete_req.clientSecret = client_secret
     
-    authlete_res = authlete_api.token(authlete_req)
+    authlete_res = await run_in_threadpool(authlete_api.token, authlete_req)
     action = authlete_res.action.name if hasattr(authlete_res.action, 'name') else str(authlete_res.action)
 
     # Standard OAuth Error Headers

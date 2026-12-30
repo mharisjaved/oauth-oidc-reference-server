@@ -8,7 +8,7 @@ conf = AuthleteIniConfiguration("authlete.properties")
 authlete_api = AuthleteApiImpl(conf)
 
 @router.get("/.well-known/openid-credential-issuer")
-async def credential_issuer_metadata_endpoint():
+def credential_issuer_metadata_endpoint():
     """
     OID4VCI Credential Issuer Metadata Endpoint.
     Returns the configurations of Verifiable Credentials this IdP can issue.

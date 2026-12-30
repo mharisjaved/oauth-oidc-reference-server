@@ -8,7 +8,7 @@ conf = AuthleteIniConfiguration("authlete.properties")
 authlete_api = AuthleteApiImpl(conf)
 
 @router.get("/.well-known/openid-federation")
-async def federation_configuration_endpoint():
+def federation_configuration_endpoint():
     """
     OpenID Federation 1.0 Entity Configuration Endpoint.
     Returns a signed JWT representing this Identity Provider's trust metadata.

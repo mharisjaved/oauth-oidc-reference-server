@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Request, Response
+from fastapi.concurrency import run_in_threadpool
 from authlete.api.authlete_api_impl import AuthleteApiImpl
 from authlete.conf.authlete_ini_configuration import AuthleteIniConfiguration
 from authlete.dto.client_registration_request import ClientRegistrationRequest
@@ -23,7 +24,7 @@ async def dynamic_client_registration_endpoint(request: Request):
     # Optional: If you restricted registration using an Initial Access Token, 
     # you would extract the Bearer token from the Authorization header and set req.token here. Since java server was accepting without initial Access Token, we are not adding it here.
 
-    res = authlete_api.dynamicClientRegister(req)
+    res = await run_in_threadpool(authlete_api.dynamicClientRegister, req)
     action = res.action.name if hasattr(res.action, 'name') else str(res.action)
 
     # 3. Handle the Protocol Response
