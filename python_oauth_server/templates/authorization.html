@@ -3,6 +3,17 @@
 <head><title>Authorization Required</title></head>
 <body>
     <h2>Sign In & Consent</h2>
+    {% if client %}
+    <p><strong>{{ client.clientName or "An application without a name" }}</strong> (client ID {{ client.clientId }}) asks for access to your account.</p>
+    {% endif %}
+    {% if scopes %}
+    <p>It asks for:</p>
+    <ul>
+        {% for scope in scopes %}
+        <li>{{ scope.name }}{% if scope.description %}: {{ scope.description }}{% endif %}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
     <form action="/api/authorization/decision" method="POST">
         <input type="hidden" name="ticket" value="{{ ticket }}">
         
