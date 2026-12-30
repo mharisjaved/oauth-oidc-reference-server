@@ -133,8 +133,10 @@ authlete-python-project/
 │   ├── resources/
 │   │   ├── resource_servers.json  # Resource Server seed data
 │   │   └── users.json             # User seed data
-│   └── templates/
-│       └── authorization.html     # Jinja2 login/consent form
+│   ├── templates/
+│   │   └── authorization.html     # Jinja2 login/consent form
+│   └── tests/                     # Server tests against a stand-in for Authlete
+│       └── conftest.py            # The stand-in, shared by all tests in this folder
 │
 └── compliance_suite/              # Protocol compliance test harness (uv workspace member)
     └── tests/
@@ -207,6 +209,14 @@ uv run uvicorn main:app --reload --port 8000
 ```
 
 The server will be available at `http://localhost:8000`. The interactive API documentation (Swagger UI) is available at `http://localhost:8000/docs`.
+
+### Running the Server Tests (No Authlete Account Needed)
+
+These tests run the server in front of a stand-in for Authlete. They need no account, no `authlete.properties` and no running server. From the project root:
+
+```bash
+uv run --all-packages pytest python_oauth_server/tests/ -v
+```
 
 ### Executing the Compliance Suite
 
