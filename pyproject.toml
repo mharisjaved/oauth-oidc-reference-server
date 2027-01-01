@@ -1,18 +1,30 @@
 [project]
-name = "authlete-python-project"
+name = "oauth-oidc-reference-server"
 version = "0.1.0"
-description = "Add your description here"
+description = "OAuth 2.0 and OpenID Connect reference server built with FastAPI and the Authlete API"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "authlete>=1.3.0",
+    "fastapi>=0.128.8",
+    "jinja2>=3.1.6",
     "python-multipart>=0.0.22",
-    "python-oauth-server",
-    "compliance-suite",
+    "uvicorn>=0.40.0",
 ]
 
-[tool.uv.sources]
-python-oauth-server = { workspace = true }
-compliance-suite = { workspace = true }
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.0.2",
+    "python-dotenv>=1.2.1",
+]
 
-[tool.uv.workspace]
-members = ["python_oauth_server", "compliance_suite"]
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+# tests/compliance needs a running server, so it only runs when it is named.
+testpaths = ["tests/server"]
+
+[tool.pyrefly]
+python-interpreter-path = ".venv/bin/python"
