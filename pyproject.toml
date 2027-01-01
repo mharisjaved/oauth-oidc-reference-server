@@ -23,7 +23,7 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
-# tests/compliance needs a running server, so it only runs when it is named.
+# Plain pytest in the project root runs only these. tests/compliance needs a running server.
 testpaths = ["tests/server"]
 
 [tool.pyrefly]
