@@ -44,7 +44,7 @@ This project follows a strict **Test-First, Reference-Verified** development met
 Before implementing any Python endpoint, the compliance suite is run against the **official `java-oauth-server` reference implementation** (Authlete's canonical Java server, running on `http://localhost:8080`). This confirms that the test suite itself is correct and that the expected protocol behaviour is well-defined.
 
 ```
-TARGET=JAVA pytest tests/compliance/
+TARGET=JAVA uv run pytest tests/compliance/
 ```
 
 All tests must pass against the Java reference. The passing test output is recorded and treated as the **ground truth specification**.
@@ -54,7 +54,7 @@ All tests must pass against the Java reference. The passing test output is recor
 The Python endpoint is then implemented in `python_oauth_server/api/`, targeting the same Authlete service. The compliance suite is then re-run against the Python server:
 
 ```
-TARGET=PYTHON pytest tests/compliance/
+TARGET=PYTHON uv run pytest tests/compliance/
 ```
 
 **The Python server is only considered correct when it achieves an identical green-test result to the Java reference.** There is no manual UAT step; compliance is defined purely by the automated suite.
@@ -221,9 +221,15 @@ These tests run the server in front of a stand-in for Authlete. They need no acc
 uv run pytest -v
 ```
 
+### Automatic Tests on GitHub
+
+GitHub runs the same server tests on every push to `dev` or `main` and on every pull request ([`tests.yml`](./.github/workflows/tests.yml)). They use the stand-in, so a green result says that the server handles the answers written down in the tests. It does not check the real Authlete service; only the compliance suite below does.
+
 ### Executing the Compliance Suite
 
 All test commands must be run from the project root.
+
+These tests call a running server, so they need `TARGET` to name it: `JAVA` or `PYTHON`. Without `TARGET` in the environment they are skipped, even if the `.env` file that the tests load contains it.
 
 **Run against the Java reference server (Baseline):**
 
