@@ -33,8 +33,6 @@ This project implements the canonical OAuth 2.0 and OpenID Connect server archit
 | Package Manager | [`uv`](https://github.com/astral-sh/uv) |
 | Containerization | Docker / Docker Compose |
 
-The workspace is organized as two `uv` sub-packages: `python_oauth_server` (the server) and `compliance_suite` (the test harness).
-
 ---
 
 ## Architecture & Methodology: Baseline Testing
@@ -46,7 +44,7 @@ This project follows a strict **Test-First, Reference-Verified** development met
 Before implementing any Python endpoint, the compliance suite is run against the **official `java-oauth-server` reference implementation** (Authlete's canonical Java server, running on `http://localhost:8080`). This confirms that the test suite itself is correct and that the expected protocol behaviour is well-defined.
 
 ```
-TARGET=JAVA pytest compliance_suite/tests/
+TARGET=JAVA pytest tests/compliance/
 ```
 
 All tests must pass against the Java reference. The passing test output is recorded and treated as the **ground truth specification**.
@@ -56,7 +54,7 @@ All tests must pass against the Java reference. The passing test output is recor
 The Python endpoint is then implemented in `python_oauth_server/api/`, targeting the same Authlete service. The compliance suite is then re-run against the Python server:
 
 ```
-TARGET=PYTHON pytest compliance_suite/tests/
+TARGET=PYTHON pytest tests/compliance/
 ```
 
 **The Python server is only considered correct when it achieves an identical green-test result to the Java reference.** There is no manual UAT step; compliance is defined purely by the automated suite.
@@ -105,11 +103,13 @@ The following table documents every endpoint currently implemented and the RFC o
 ## Project Structure
 
 ```
-authlete-python-project/
+oauth-oidc-reference-server/
+├── pyproject.toml                 # Dependencies, test tools and pytest settings
+├── uv.lock                        # Locked versions
 ├── Dockerfile                     # Container build (Python 3.13-slim + uv)
 ├── .dockerignore                  # Keeps credentials out of the image
 ├── docker-compose.yml             # Single-command server launch on port 8000
-├── python_oauth_server/           # The FastAPI application (uv workspace member)
+├── python_oauth_server/           # The FastAPI application
 │   ├── main.py                    # Application entry point; router registration
 │   ├── authlete.properties        # Authlete service credentials (gitignored)
 │   ├── api/
@@ -134,13 +134,13 @@ authlete-python-project/
 │   ├── resources/
 │   │   ├── resource_servers.json  # Resource Server seed data
 │   │   └── users.json             # User seed data
-│   ├── templates/
-│   │   └── authorization.html     # Jinja2 login/consent form
-│   └── tests/                     # Server tests against a stand-in for Authlete
-│       └── conftest.py            # The stand-in, shared by all tests in this folder
+│   └── templates/
+│       └── authorization.html     # Jinja2 login/consent form
 │
-└── compliance_suite/              # Protocol compliance test harness (uv workspace member)
-    └── tests/
+└── tests/
+    ├── server/                    # Server tests against a stand-in for Authlete
+    │   └── conftest.py            # The stand-in, shared by all tests in this folder
+    └── compliance/                # Protocol compliance test harness
         ├── conftest.py            # TARGET env var routing (JAVA | PYTHON)
         ├── test_authorization_basics.py
         ├── test_authorization_decision.py
@@ -198,10 +198,10 @@ docker compose up -d
 
 **1. Install Dependencies**
 
-From the project root, `uv` resolves and installs all workspace member dependencies using the lockfile:
+From the project root, `uv` installs the server's dependencies and the test tools using the lockfile:
 
 ```bash
-uv sync --all-packages
+uv sync
 ```
 
 **2. Run the FastAPI Server**
@@ -218,7 +218,7 @@ The server will be available at `http://localhost:8000`. The interactive API doc
 These tests run the server in front of a stand-in for Authlete. They need no account, no `authlete.properties` and no running server. From the project root:
 
 ```bash
-uv run --all-packages pytest python_oauth_server/tests/ -v
+uv run pytest -v
 ```
 
 ### Executing the Compliance Suite
@@ -228,7 +228,7 @@ All test commands must be run from the project root.
 **Run against the Java reference server (Baseline):**
 
 ```bash
-TARGET=JAVA uv run pytest compliance_suite/tests/ -v
+TARGET=JAVA uv run pytest tests/compliance/ -v
 ```
 
 > Requires the `java-oauth-server` to be running on `http://localhost:8080`.
@@ -236,7 +236,7 @@ TARGET=JAVA uv run pytest compliance_suite/tests/ -v
 **Run against the Python server (Verification):**
 
 ```bash
-TARGET=PYTHON uv run pytest compliance_suite/tests/ -v
+TARGET=PYTHON uv run pytest tests/compliance/ -v
 ```
 
 > Requires the Python FastAPI server to be running on `http://localhost:8000`.
@@ -244,13 +244,13 @@ TARGET=PYTHON uv run pytest compliance_suite/tests/ -v
 **Run a specific test module:**
 
 ```bash
-TARGET=PYTHON uv run pytest compliance_suite/tests/test_grant_management.py -v
+TARGET=PYTHON uv run pytest tests/compliance/test_grant_management.py -v
 ```
 
 **Run with output capture disabled (useful for debugging):**
 
 ```bash
-TARGET=PYTHON uv run pytest compliance_suite/tests/ -v -s
+TARGET=PYTHON uv run pytest tests/compliance/ -v -s
 ```
 
 ---
