@@ -14,3 +14,6 @@ notebooks
 authlete.properties
 .env
 .env.local
+
+# Private cards, log and guide
+/docs/
