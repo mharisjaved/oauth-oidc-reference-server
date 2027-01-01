@@ -5,20 +5,19 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 
 WORKDIR /app
 
-# Copy workspace root files first for dependency resolution
+# Leave the test tools out, also when "uv run" checks the environment at start
+ENV UV_NO_DEV=1
+
+# Copy the project file and the lockfile for dependency resolution
 COPY pyproject.toml uv.lock ./
 
-# Copy the server sub-package
+# Copy the server
 COPY python_oauth_server/ ./python_oauth_server/
 
-# Copy the compliance suite (needed for uv workspace resolution)
-COPY compliance_suite/pyproject.toml ./compliance_suite/pyproject.toml
-COPY compliance_suite/src/ ./compliance_suite/src/
-
 # Install all dependencies using the lockfile
-RUN uv sync --frozen --package python-oauth-server
+RUN uv sync --frozen
 
-# Set working directory to the server package
+# Set working directory to the server
 WORKDIR /app/python_oauth_server
 
 EXPOSE 8000
