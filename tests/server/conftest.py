@@ -9,7 +9,7 @@ from authlete.conf.authlete_configuration import AuthleteConfiguration
 from authlete.conf.authlete_ini_configuration import AuthleteIniConfiguration
 from fastapi.testclient import TestClient
 
-SERVER = Path(__file__).resolve().parent.parent
+SERVER = Path(__file__).resolve().parents[2] / "python_oauth_server"
 SETTINGS = {
     "apiVersion": "V3",
     "baseUrl": "https://authlete.test",
